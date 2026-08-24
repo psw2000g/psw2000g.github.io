@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>한빛솔루션 | 기업 디지털 전환 파트너</title>
+  <meta name="description" content="한빛솔루션은 시스템 구축, 클라우드, 데이터 분석으로 기업의 성장을 돕는 IT 파트너입니다.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-2: #123056;
+      --blue: #1d4ed8;
+      --blue-2: #2563eb;
+      --sky: #eff6ff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Pretendard, "Noto Sans KR", sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    header.scrolled {
+      border-bottom-color: var(--line);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.03em;
+    }
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--navy), var(--blue-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 0;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+    .menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 55%, #0a1730 100%);
+      color: #fff;
+      padding: 92px 0 80px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("images/company-bg.jpg") center / cover no-repeat;
+      opacity: 0.5;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.22;
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      color: rgba(255,255,255,0.78);
+      font-size: 17px;
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 28px;
+      backdrop-filter: blur(10px);
+    }
+    .hero-card h3 { font-size: 16px; margin-bottom: 18px; }
+    .metric {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      font-size: 15px;
+    }
+    .metric b { font-size: 22px; letter-spacing: -0.04em; }
+
+    section { padding: 88px 0; }
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 40px;
+    }
+    .label {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: clamp(26px, 3.4vw, 36px);
+      letter-spacing: -0.04em;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .lead { color: var(--muted); font-size: 16px; }
+
+    .about { background: var(--bg); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .about-panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .about-panel li {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 12px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+    }
+    .about-panel li:first-child { border-top: 0; padding-top: 0; }
+    .about-panel strong { color: var(--navy); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      background: #fff;
+      transition: 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: #bfdbfe;
+    }
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--sky);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+    .card h3 { font-size: 18px; margin-bottom: 8px; letter-spacing: -0.03em; }
+    .card p { color: var(--muted); font-size: 14px; }
+
+    .values { background: var(--navy); color: #fff; }
+    .values .label { color: #93c5fd; }
+    .values .lead { color: rgba(255,255,255,0.72); }
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .value {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .value h3 { margin: 10px 0 8px; font-size: 20px; }
+    .value p { color: rgba(255,255,255,0.72); font-size: 15px; }
+    .num { font-size: 13px; font-weight: 800; color: #93c5fd; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+    }
+    .info-box, form {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      background: #fff;
+    }
+    .info-box p { color: var(--muted); margin-bottom: 22px; }
+    .info-item { margin-bottom: 16px; }
+    .info-item span { display: block; font-size: 13px; color: var(--muted); }
+    .info-item b { font-size: 16px; }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font: inherit;
+      margin-bottom: 14px;
+      background: var(--bg);
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid #bfdbfe;
+      border-color: var(--blue-2);
+      background: #fff;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .toast {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      color: #047857;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    footer {
+      background: #071526;
+      color: rgba(255,255,255,0.7);
+      padding: 36px 0;
+      font-size: 14px;
+    }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 18px 20px 24px;
+        border-bottom: 1px solid var(--line);
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .nav-links .btn { width: 100%; }
+      .menu-btn { display: grid; place-items: center; }
+      .hero-grid, .about-grid, .cards, .value-grid, .contact-grid, .form-row {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 64px 0 56px; }
+      section { padding: 64px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <div class="wrap nav">
+      <a class="logo" href="#top">
+        <span class="logo-mark">한</span>
+        한빛솔루션
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">회사소개</a>
+        <a href="#services">사업영역</a>
+        <a href="#values">핵심가치</a>
+        <a href="#contact" class="btn btn-primary">문의하기</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">☰</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Since 2012 · Enterprise IT Partner</div>
+          <h1>기술로 비즈니스의<br>다음 단계를 만듭니다</h1>
+          <p>한빛솔루션은 시스템 구축부터 클라우드, 데이터 활용까지 기업의 디지털 전환을 한 번에 설계하고 실행하는 IT 파트너입니다.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">도입 상담 받기</a>
+            <a class="btn btn-ghost" href="#services">사업 영역 보기</a>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <h3>한눈에 보는 한빛솔루션</h3>
+          <div class="metric"><span>업력</span><b>14년</b></div>
+          <div class="metric"><span>수행 프로젝트</span><b>320+</b></div>
+          <div class="metric"><span>재계약률</span><b>98%</b></div>
+          <div class="metric"><span>전담 컨설턴트</span><b>48명</b></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <p class="label">ABOUT</p>
+          <h2>복잡한 IT를 단순하고<br>확실한 결과로</h2>
+          <p class="lead">제조, 금융, 유통 기업의 현장 업무를 이해하고, 당장 쓰이는 시스템과 앞으로 커질 구조를 함께 설계합니다. 화려한 기술보다 운영 가능한 변화를 우선합니다.</p>
+        </div>
+        <ul class="about-panel">
+          <li><strong>설립</strong><span>2012년, 서울 강남</span></li>
+          <li><strong>비전</strong><span>기술이 사람을 돕도록, 기업이 본질에 집중하도록</span></li>
+          <li><strong>고객</strong><span>대기업 및 중견기업 120여 사</span></li>
+          <li><strong>방식</strong><span>기획–구축–운영을 한 팀이 책임지는 엔드투엔드</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="label">SERVICES</p>
+          <h2>필요한 것만, 제대로 구축합니다</h2>
+          <p class="lead">업무 시스템부터 클라우드, 데이터, 보안까지 기업이 실제로 부딪히는 과제를 중심으로 서비스를 구성했습니다.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="icon">▣</div>
+            <h3>업무 시스템</h3>
+            <p>ERP, 그룹웨어, 고객관리 등 현장 업무에 맞는 웹 시스템을 기획하고 구축합니다.</p>
+          </article>
+          <article class="card">
+            <div class="icon">☁</div>
+            <h3>클라우드 전환</h3>
+            <p>기존 인프라를 클라우드로 옮기고, 비용·안정성·확장성을 함께 재설계합니다.</p>
+          </article>
+          <article class="card">
+            <div class="icon">◈</div>
+            <h3>데이터 분석</h3>
+            <p>흩어진 데이터를 모아 대시보드와 리포트로 의사결정에 바로 쓸 수 있게 만듭니다.</p>
+          </article>
+          <article class="card">
+            <div class="icon">⛨</div>
+            <h3>보안·운영</h3>
+            <p>권한 관리, 백업, 모니터링까지 구축 이후에도 흔들리지 않게 운영을 돕습니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="values" id="values">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="label">WHY HANBIT</p>
+          <h2>한빛솔루션이 일하는 방식</h2>
+          <p class="lead">짧은 보고보다 현장에 남는 결과, 일회성 구축보다 오래 가는 운영을 기준으로 삼습니다.</p>
+        </div>
+        <div class="value-grid">
+          <article class="value">
+            <div class="num">01</div>
+            <h3>현장 중심</h3>
+            <p>실제 사용자가 매일 쓰는 화면과 프로세스를 먼저 보고, 그다음에 기술을 고릅니다.</p>
+          </article>
+          <article class="value">
+            <div class="num">02</div>
+            <h3>책임 있는 납기</h3>
+            <p>범위와 일정을 초기에 명확히 나누고, 중간에 바뀌는 요구도 투명하게 조율합니다.</p>
+          </article>
+          <article class="value">
+            <div class="num">03</div>
+            <h3>이후까지 동행</h3>
+            <p>오픈이 끝이 아닙니다. 교육, 개선, 장애 대응까지 같은 팀이 이어서 책임집니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="label">CONTACT</p>
+          <h2>프로젝트 상담을 남겨 주세요</h2>
+          <p class="lead">도입 목적과 현재 환경을 알려주시면, 영업일 기준 1일 내 담당 컨설턴트가 연락드립니다.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="info-box">
+            <h3>오시는 길 / 연락처</h3>
+            <p>방문 미팅은 사전 예약제로 운영합니다.</p>
+            <div class="info-item"><span>주소</span><b>서울특별시 강남구 테헤란로 123, 8층</b></div>
+            <div class="info-item"><span>전화</span><b>02-1234-5678</b></div>
+            <div class="info-item"><span>이메일</span><b>hello@hanbit.example</b></div>
+            <div class="info-item"><span>운영시간</span><b>평일 09:00 – 18:00</b></div>
+          </div>
+          <form id="contactForm">
+            <div class="form-row">
+              <div>
+                <label for="name">이름</label>
+                <input id="name" name="name" required placeholder="홍길동">
+              </div>
+              <div>
+                <label for="company">회사명</label>
+                <input id="company" name="company" required placeholder="한빛제조">
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="email">이메일</label>
+                <input id="email" name="email" type="email" required placeholder="you@company.com">
+              </div>
+              <div>
+                <label for="topic">문의 유형</label>
+                <select id="topic" name="topic">
+                  <option>시스템 구축</option>
+                  <option>클라우드 전환</option>
+                  <option>데이터 분석</option>
+                  <option>보안·운영</option>
+                  <option>기타</option>
+                </select>
+              </div>
+            </div>
+            <label for="message">문의 내용</label>
+            <textarea id="message" name="message" required placeholder="현재 환경과 필요한 점을 간단히 적어 주세요."></textarea>
+            <button class="btn btn-primary" type="submit">상담 요청 보내기</button>
+            <div class="toast" id="toast">접수되었습니다. 담당자가 곧 연락드리겠습니다.</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>© 2026 한빛솔루션. All rights reserved.</div>
+      <div>사업자등록번호 123-45-67890 · 대표 김한빛</div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById("header");
+    const navLinks = document.getElementById("navLinks");
+    const menuBtn = document.getElementById("menuBtn");
+
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 8);
+    });
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const toast = document.getElementById("toast");
+      toast.style.display = "block";
+      event.target.reset();
+    });
+  </script>
+</body>
+</html>

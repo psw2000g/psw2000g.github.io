@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>사과게임</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <style>
+    :root {
+      --leaf: #2f6b3a;
+      --leaf-dark: #1d4326;
+      --cream: #f6edd8;
+      --paper: #fff8ea;
+      --wood: #8b5a2b;
+      --wood-dark: #6b4220;
+      --apple: #e11d2e;
+      --apple-dark: #b91c1c;
+      --ink: #2a2118;
+      --muted: #7a6a58;
+      --gold: #e8b84a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: Pretendard, "Apple SD Gothic Neo", sans-serif;
+      background:
+        radial-gradient(1200px 600px at 50% -10%, #3d8a4a 0%, transparent 55%),
+        linear-gradient(180deg, #1a3d22 0%, #0f2416 100%);
+      color: var(--ink);
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .app {
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      place-items: center;
+      padding: 16px 12px 20px;
+      gap: 12px;
+    }
+
+    .hud {
+      width: min(980px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #f4efe4;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      font-size: 22px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff6b61, #c81e1e);
+      box-shadow: inset 0 -4px 0 rgba(0,0,0,.15);
+      position: relative;
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 16px;
+      width: 10px;
+      height: 8px;
+      background: #3fa34d;
+      border-radius: 0 80% 20% 80%;
+      transform: rotate(20deg);
+    }
+
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .stat {
+      min-width: 110px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      padding: 8px 14px 10px;
+    }
+    .stat span {
+      display: block;
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: rgba(255,255,255,.65);
+      font-weight: 700;
+    }
+    .stat b {
+      font-size: 22px;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-track {
+      width: min(980px, 100%);
+      height: 8px;
+      background: rgba(255,255,255,.12);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: -4px;
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #7dcf6a, #e8b84a 70%, #e11d2e);
+      transform-origin: left;
+      transition: transform .2s linear;
+    }
+
+    .board-frame {
+      width: min(980px, 100%);
+      background: linear-gradient(180deg, #a56a38, var(--wood));
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow:
+        0 20px 50px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.25);
+      position: relative;
+    }
+
+    .board-wrap {
+      position: relative;
+      background: var(--paper);
+      border-radius: 14px;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(17, 1fr);
+      gap: 4px;
+    }
+
+    .cell {
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .apple {
+      width: 92%;
+      height: 92%;
+      border-radius: 50% 50% 46% 46%;
+      background:
+        radial-gradient(circle at 32% 28%, #ff8a7a 0%, #e11d2e 46%, #9f1239 100%);
+      box-shadow:
+        inset 0 -6px 8px rgba(0,0,0,.18),
+        0 3px 0 rgba(140, 20, 30, .35);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: clamp(11px, 1.7vw, 18px);
+      letter-spacing: -0.04em;
+      position: relative;
+      transition: transform .12s ease, opacity .2s ease, filter .12s;
+    }
+
+    .apple::before {
+      content: "";
+      position: absolute;
+      top: -7%;
+      left: 46%;
+      width: 12%;
+      height: 16%;
+      background: #5b3a1e;
+      border-radius: 3px;
+    }
+    .apple::after {
+      content: "";
+      position: absolute;
+      top: -10%;
+      left: 54%;
+      width: 22%;
+      height: 16%;
+      background: #3fa34d;
+      border-radius: 0 80% 20% 80%;
+      transform: rotate(18deg);
+    }
+
+    .apple.gone {
+      opacity: 0;
+      transform: scale(.35);
+      pointer-events: none;
+    }
+
+    .apple.hot {
+      filter: brightness(1.18) saturate(1.15);
+      transform: scale(1.06);
+    }
+
+    .apple.cold {
+      filter: grayscale(.25) brightness(.85);
+    }
+
+    .selection {
+      position: absolute;
+      border: 2px solid rgba(47, 107, 58, .85);
+      background: rgba(232, 184, 74, .28);
+      border-radius: 8px;
+      pointer-events: none;
+      display: none;
+      z-index: 3;
+    }
+
+    .selection.valid {
+      border-color: #1f7a32;
+      background: rgba(61, 184, 80, .28);
+    }
+
+    .sum-chip {
+      position: absolute;
+      z-index: 4;
+      display: none;
+      transform: translate(-50%, -120%);
+      background: var(--leaf-dark);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .float {
+      position: absolute;
+      z-index: 5;
+      pointer-events: none;
+      font-weight: 800;
+      color: #1f7a32;
+      animation: floatUp .7s ease forwards;
+    }
+
+    @keyframes floatUp {
+      from { opacity: 1; transform: translate(-50%, 0); }
+      to { opacity: 0; transform: translate(-50%, -28px); }
+    }
+
+    .combo {
+      position: absolute;
+      left: 50%;
+      top: 18px;
+      transform: translateX(-50%) scale(.8);
+      background: #fff3c4;
+      color: #9a3412;
+      font-weight: 900;
+      padding: 6px 14px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 6;
+      transition: .15s;
+    }
+    .combo.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 12, .55);
+      display: grid;
+      place-items: center;
+      z-index: 20;
+      padding: 20px;
+    }
+    .overlay[hidden] {
+      display: none !important;
+    }
+
+    .card {
+      width: min(440px, 100%);
+      background: var(--cream);
+      border-radius: 24px;
+      padding: 32px 28px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,.35);
+    }
+
+    .card h1 {
+      font-size: 34px;
+      letter-spacing: -0.05em;
+      margin: 8px 0 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .howto {
+      display: grid;
+      gap: 8px;
+      text-align: left;
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .howto b { color: var(--apple); }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      background: var(--apple);
+      color: #fff;
+      font: inherit;
+      font-weight: 800;
+      font-size: 16px;
+      height: 48px;
+      padding: 0 22px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #9f1239;
+    }
+    .btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #9f1239; }
+    .btn.ghost {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 6px 0 #d7cbb4;
+      margin-top: 10px;
+    }
+
+    .result b {
+      display: block;
+      font-size: 42px;
+      letter-spacing: -0.06em;
+      margin: 4px 0 16px;
+    }
+
+    .muted { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+
+    @media (max-width: 720px) {
+      .brand span { display: none; }
+      .stat { min-width: 78px; padding: 6px 10px; }
+      .stat b { font-size: 18px; }
+      .board { gap: 2px; }
+      .board-wrap { padding: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="hud">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <span>사과게임</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><span>점수</span><b id="score">0</b></div>
+        <div class="stat"><span>남은 사과</span><b id="left">0</b></div>
+        <div class="stat"><span>시간</span><b id="time">2:00</b></div>
+      </div>
+    </div>
+    <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+    <div class="board-frame">
+      <div class="board-wrap" id="boardWrap">
+        <div class="board" id="board"></div>
+        <div class="selection" id="selection"></div>
+        <div class="sum-chip" id="sumChip">0</div>
+        <div class="combo" id="combo">COMBO x2</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="startOverlay">
+    <div class="card">
+      <div class="brand-mark" style="margin: 0 auto 8px;"></div>
+      <h1>사과게임</h1>
+      <p>드래그해서 사과를 담고, 숫자의 합이 정확히 10이 되면 사라집니다.</p>
+      <div class="howto">
+        <div>1. 마우스로 <b>사각형</b>을 그려 사과를 고르세요</div>
+        <div>2. 선택한 숫자의 합이 <b>10</b>이면 획득</div>
+        <div>3. 제한 시간 <b>2분</b> 동안 최대한 많이 지우세요</div>
+      </div>
+      <div class="muted" id="bestStart">최고 기록 0점</div>
+      <button class="btn" id="startBtn">게임 시작</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="endOverlay" hidden>
+    <div class="card">
+      <h1>시간 종료</h1>
+      <div class="result">점수<b id="finalScore">0</b></div>
+      <div class="muted" id="endDetail">남은 사과 0개 · 최고 기록 0점</div>
+      <button class="btn" id="retryBtn">다시 하기</button>
+      <button class="btn ghost" id="homeBtn">처음 화면</button>
+    </div>
+  </div>
+
+  <script>
+    const COLS = 17;
+    const ROWS = 10;
+    const DURATION = 120;
+    const TOTAL = COLS * ROWS;
+
+    const boardEl = document.getElementById("board");
+    const wrapEl = document.getElementById("boardWrap");
+    const selectionEl = document.getElementById("selection");
+    const sumChipEl = document.getElementById("sumChip");
+    const comboEl = document.getElementById("combo");
+    const scoreEl = document.getElementById("score");
+    const leftEl = document.getElementById("left");
+    const timeEl = document.getElementById("time");
+    const timerFill = document.getElementById("timerFill");
+    const startOverlay = document.getElementById("startOverlay");
+    const endOverlay = document.getElementById("endOverlay");
+
+    let grid = [];
+    let cells = [];
+    let score = 0;
+    let remaining = TOTAL;
+    let timeLeft = DURATION;
+    let playing = false;
+    let timerId = null;
+    let combo = 0;
+    let lastClearAt = 0;
+    let drag = null;
+    let audioCtx = null;
+
+    function bestScore() {
+      return Number(localStorage.getItem("apple-game-best") || 0);
+    }
+
+    function setBest(value) {
+      localStorage.setItem("apple-game-best", String(value));
+    }
+
+    function formatTime(sec) {
+      const total = Math.max(0, Math.ceil(sec));
+      const m = Math.floor(total / 60);
+      const s = total % 60;
+      return m + ":" + String(s).padStart(2, "0");
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function makeBoard() {
+      const values = [];
+      for (let i = 0; i < TOTAL; i += 1) {
+        const roll = Math.random();
+        if (roll < 0.18) values.push(1);
+        else if (roll < 0.36) values.push(2);
+        else if (roll < 0.52) values.push(3);
+        else if (roll < 0.66) values.push(4);
+        else if (roll < 0.78) values.push(5);
+        else if (roll < 0.86) values.push(6);
+        else if (roll < 0.93) values.push(7);
+        else if (roll < 0.98) values.push(8);
+        else values.push(9);
+      }
+      return values;
+    }
+
+    function renderBoard() {
+      boardEl.innerHTML = "";
+      cells = [];
+      grid.forEach((value, index) => {
+        const cell = document.createElement("div");
+        cell.className = "cell";
+        const apple = document.createElement("div");
+        apple.className = "apple" + (value === 0 ? " gone" : "");
+        apple.textContent = value || "";
+        cell.appendChild(apple);
+        boardEl.appendChild(cell);
+        cells.push(apple);
+      });
+    }
+
+    function updateHud() {
+      scoreEl.textContent = score;
+      leftEl.textContent = remaining;
+      timeEl.textContent = formatTime(timeLeft);
+      timerFill.style.transform = "scaleX(" + Math.max(0, timeLeft / DURATION) + ")";
+    }
+
+    function beep(freq, duration, type) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function selectedApples(rect) {
+      const picked = [];
+      cells.forEach((apple, index) => {
+        if (!grid[index]) return;
+        const box = apple.getBoundingClientRect();
+        const cx = box.left + box.width / 2;
+        const cy = box.top + box.height / 2;
+        if (cx >= rect.left && cx <= rect.right && cy >= rect.top && cy <= rect.bottom) {
+          picked.push(index);
+        }
+      });
+      return picked;
+    }
+
+    function sumOf(indexes) {
+      return indexes.reduce((total, i) => total + grid[i], 0);
+    }
+
+    function paintSelection(indexes, total) {
+      cells.forEach((apple, i) => {
+        apple.classList.remove("hot", "cold");
+        if (indexes.includes(i)) {
+          apple.classList.add(total === 10 ? "hot" : "cold");
+        }
+      });
+      selectionEl.classList.toggle("valid", total === 10 && indexes.length > 0);
+      sumChipEl.textContent = indexes.length ? "합 " + total : "";
+    }
+
+    function clearPaint() {
+      cells.forEach((apple) => apple.classList.remove("hot", "cold"));
+      selectionEl.style.display = "none";
+      sumChipEl.style.display = "none";
+      selectionEl.classList.remove("valid");
+    }
+
+    function showFloat(x, y, text) {
+      const el = document.createElement("div");
+      el.className = "float";
+      el.textContent = text;
+      const wrap = wrapEl.getBoundingClientRect();
+      el.style.left = (x - wrap.left) + "px";
+      el.style.top = (y - wrap.top) + "px";
+      wrapEl.appendChild(el);
+      setTimeout(() => el.remove(), 700);
+    }
+
+    function clearApples(indexes) {
+      const now = performance.now();
+      combo = now - lastClearAt < 1400 ? combo + 1 : 1;
+      lastClearAt = now;
+      const gained = indexes.length * combo;
+      score += gained;
+      remaining -= indexes.length;
+
+      indexes.forEach((i) => {
+        grid[i] = 0;
+        cells[i].classList.add("gone");
+      });
+
+      if (combo > 1) {
+        comboEl.textContent = "COMBO x" + combo;
+        comboEl.classList.add("show");
+        setTimeout(() => comboEl.classList.remove("show"), 700);
+      }
+
+      const first = cells[indexes[0]].getBoundingClientRect();
+      showFloat(first.left + first.width / 2, first.top, "+" + gained);
+      beep(420 + combo * 40, 0.12);
+      if (combo > 1) beep(640, 0.16, "triangle");
+      updateHud();
+
+      if (remaining === 0) endGame(true);
+    }
+
+    function pointerRect(a, b) {
+      return {
+        left: Math.min(a.x, b.x),
+        top: Math.min(a.y, b.y),
+        right: Math.max(a.x, b.x),
+        bottom: Math.max(a.y, b.y)
+      };
+    }
+
+    function drawSelection(rect) {
+      const wrap = wrapEl.getBoundingClientRect();
+      selectionEl.style.display = "block";
+      selectionEl.style.left = (rect.left - wrap.left) + "px";
+      selectionEl.style.top = (rect.top - wrap.top) + "px";
+      selectionEl.style.width = Math.max(4, rect.right - rect.left) + "px";
+      selectionEl.style.height = Math.max(4, rect.bottom - rect.top) + "px";
+      sumChipEl.style.display = "block";
+      sumChipEl.style.left = (rect.right - wrap.left) + "px";
+      sumChipEl.style.top = (rect.top - wrap.top) + "px";
+    }
+
+    function onPointerDown(event) {
+      if (!playing) return;
+      drag = { x: event.clientX, y: event.clientY };
+      wrapEl.setPointerCapture(event.pointerId);
+    }
+
+    function onPointerMove(event) {
+      if (!playing || !drag) return;
+      const rect = pointerRect(drag, { x: event.clientX, y: event.clientY });
+      const picked = selectedApples(rect);
+      drawSelection(rect);
+      paintSelection(picked, sumOf(picked));
+    }
+
+    function onPointerUp(event) {
+      if (!playing || !drag) return;
+      const rect = pointerRect(drag, { x: event.clientX, y: event.clientY });
+      const picked = selectedApples(rect);
+      const total = sumOf(picked);
+      if (picked.length && total === 10) clearApples(picked);
+      drag = null;
+      clearPaint();
+    }
+
+    function tick(now) {
+      if (!playing) return;
+      const elapsed = (now - tick.start) / 1000;
+      timeLeft = Math.max(0, DURATION - elapsed);
+      updateHud();
+      if (timeLeft <= 0) {
+        endGame(false);
+        return;
+      }
+      timerId = requestAnimationFrame(tick);
+    }
+
+    function startGame() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      grid = makeBoard();
+      score = 0;
+      remaining = TOTAL;
+      timeLeft = DURATION;
+      combo = 0;
+      lastClearAt = 0;
+      playing = true;
+      renderBoard();
+      updateHud();
+      startOverlay.hidden = true;
+      endOverlay.hidden = true;
+      tick.start = performance.now();
+      cancelAnimationFrame(timerId);
+      timerId = requestAnimationFrame(tick);
+    }
+
+    function endGame(cleared) {
+      playing = false;
+      cancelAnimationFrame(timerId);
+      clearPaint();
+      const best = Math.max(bestScore(), score);
+      setBest(best);
+      document.getElementById("finalScore").textContent = score;
+      document.getElementById("endDetail").textContent =
+        (cleared ? "전부 클리어! · " : "남은 사과 " + remaining + "개 · ") +
+        "최고 기록 " + best + "점";
+      document.querySelector("#endOverlay h1").textContent = cleared ? "완벽 클리어!" : "시간 종료";
+      endOverlay.hidden = false;
+      beep(cleared ? 523 : 196, 0.25);
+    }
+
+    wrapEl.addEventListener("pointerdown", onPointerDown);
+    wrapEl.addEventListener("pointermove", onPointerMove);
+    wrapEl.addEventListener("pointerup", onPointerUp);
+    wrapEl.addEventListener("pointercancel", onPointerUp);
+
+    document.getElementById("startBtn").addEventListener("click", startGame);
+    document.getElementById("retryBtn").addEventListener("click", startGame);
+    document.getElementById("homeBtn").addEventListener("click", () => {
+      endOverlay.hidden = true;
+      startOverlay.hidden = false;
+      document.getElementById("bestStart").textContent = "최고 기록 " + bestScore() + "점";
+    });
+
+    document.getElementById("bestStart").textContent = "최고 기록 " + bestScore() + "점";
+  </script>
+</body>
+</html>
